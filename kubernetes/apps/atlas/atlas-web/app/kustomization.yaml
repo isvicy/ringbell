@@ -5,3 +5,5 @@ resources:
   - deployment.yaml
   - service.yaml
   - route-atlas.yaml
+  - edge-certificate.yaml
+  - edge-lb.yaml
