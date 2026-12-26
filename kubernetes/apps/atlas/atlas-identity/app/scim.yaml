@@ -1,0 +1,21 @@
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: atlas-identity-scim
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: onepassword
+  target:
+    name: atlas-identity-scim
+    creationPolicy: Owner
+  data:
+    - secretKey: issues
+      remoteRef:
+        key: atlas-scim
+        property: issues
+    - secretKey: assistant
+      remoteRef:
+        key: atlas-scim
+        property: assistant

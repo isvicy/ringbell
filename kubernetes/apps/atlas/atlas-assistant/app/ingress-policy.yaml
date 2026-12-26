@@ -28,3 +28,11 @@ spec:
         - ports:
             - port: "4316"
               protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            app: atlas-identity
+            k8s:io.kubernetes.pod.namespace: atlas
+      toPorts:
+        - ports:
+            - port: "4318"
+              protocol: TCP

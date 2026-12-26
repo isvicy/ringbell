@@ -9,3 +9,6 @@ spec:
     - name: tcp-4312
       port: 4312
       targetPort: 4312
+    - name: tcp-4317
+      port: 4317
+      targetPort: 4317
