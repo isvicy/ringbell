@@ -40,7 +40,7 @@ spec:
             - name: ATLAS_ROLE
               value: issues
             - name: ATLAS_DATA
-              value: /data/acceptance
+              value: /data/live
             - name: ATLAS_EMPLOYEE_AS_SECRET
               valueFrom:
                 secretKeyRef:

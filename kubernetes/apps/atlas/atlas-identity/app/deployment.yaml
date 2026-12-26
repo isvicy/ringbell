@@ -42,7 +42,7 @@ spec:
             - name: ATLAS_ROLE
               value: identity
             - name: ATLAS_DATA
-              value: /data/acceptance
+              value: /data/live
             - name: ASSISTANT_SSO_SECRET
               valueFrom:
                 secretKeyRef:
