@@ -1,0 +1,15 @@
+apiVersion: gateway.networking.k8s.io/v1alpha3
+kind: BackendTLSPolicy
+metadata:
+  name: atlas-identity
+spec:
+  targetRefs:
+    - group: ""
+      kind: Service
+      name: atlas-identity
+  validation:
+    hostname: atlas-identity.atlas.svc.cluster.local
+    caCertificateRefs:
+      - group: ""
+        kind: ConfigMap
+        name: atlas-backend-ca

@@ -1,5 +1,7 @@
 resources:
   - atlas-issues-tls.yaml
+  - backend-tls.yaml
+  - ingress-policy.yaml
   - pvc.yaml
   - credentials.yaml
   - deployment.yaml

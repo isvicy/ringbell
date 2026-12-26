@@ -80,6 +80,12 @@ spec:
                 secretKeyRef:
                   name: atlas-assistant
                   key: ATLAS_INTERNAL
+            - name: ATLAS_TLS_CERT
+              value: /tls/tls.crt
+            - name: ATLAS_TLS_KEY
+              value: /tls/tls.key
+            - name: NODE_EXTRA_CA_CERTS
+              value: /tls/ca.crt
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
@@ -98,6 +104,9 @@ spec:
               mountPath: /tmp
             - name: data
               mountPath: /data
+            - name: tls
+              mountPath: /tls
+              readOnly: true
           startupProbe:
             tcpSocket:
               port: 4311
@@ -117,6 +126,10 @@ spec:
             timeoutSeconds: 2
             failureThreshold: 5
       volumes:
+        - name: tls
+          secret:
+            secretName: atlas-assistant-tls
+            defaultMode: 288
         - name: temp
           emptyDir:
             sizeLimit: 128Mi

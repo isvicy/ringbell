@@ -1,0 +1,34 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: atlas-assistant
+spec:
+  endpointSelector:
+    matchLabels:
+      app: atlas-assistant
+  ingress:
+    - fromEntities:
+        - ingress
+      toPorts:
+        - ports:
+            - port: "4314"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            app: atlas-web
+            k8s:io.kubernetes.pod.namespace: atlas
+      toPorts:
+        - ports:
+            - port: "4311"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            app: atlas-identity
+            k8s:io.kubernetes.pod.namespace: atlas
+        - matchLabels:
+            app: atlas-issues
+            k8s:io.kubernetes.pod.namespace: atlas
+      toPorts:
+        - ports:
+            - port: "4316"
+              protocol: TCP

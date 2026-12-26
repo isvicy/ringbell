@@ -4,6 +4,9 @@ resources:
   - atlas-root.yaml
   - atlas-backend.yaml
   - atlas-identity-tls.yaml
+  - backend-ca.yaml
+  - backend-tls.yaml
+  - ingress-policy.yaml
   - pvc.yaml
   - credentials.yaml
   - deployment.yaml

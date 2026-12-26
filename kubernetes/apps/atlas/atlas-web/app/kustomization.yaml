@@ -1,5 +1,7 @@
 resources:
   - atlas-web-tls.yaml
+  - backend-tls.yaml
+  - ingress-policy.yaml
   - deployment.yaml
   - service.yaml
   - route-atlas.yaml
