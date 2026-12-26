@@ -1,0 +1,25 @@
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: atlas-identity-saml
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: onepassword
+  target:
+    name: atlas-identity-saml
+    creationPolicy: Owner
+  data:
+    - secretKey: key
+      remoteRef:
+        key: atlas-saml
+        property: idp-key
+    - secretKey: idp
+      remoteRef:
+        key: atlas-saml
+        property: idp-metadata
+    - secretKey: sp
+      remoteRef:
+        key: atlas-saml
+        property: sp-metadata

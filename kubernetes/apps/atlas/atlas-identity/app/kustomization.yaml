@@ -9,6 +9,7 @@ resources:
   - pvc.yaml
   - credentials.yaml
   - scim.yaml
+  - saml.yaml
   - smtp.yaml
   - deployment.yaml
   - service.yaml

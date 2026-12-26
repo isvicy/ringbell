@@ -4,5 +4,6 @@ resources:
   - pvc.yaml
   - credentials.yaml
   - scim.yaml
+  - saml.yaml
   - deployment.yaml
   - service.yaml
