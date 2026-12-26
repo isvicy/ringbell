@@ -13,9 +13,3 @@ spec:
         - ports:
             - port: "8443"
               protocol: TCP
-    - fromEntities:
-        - ingress
-      toPorts:
-        - ports:
-            - port: "8080"
-              protocol: TCP
