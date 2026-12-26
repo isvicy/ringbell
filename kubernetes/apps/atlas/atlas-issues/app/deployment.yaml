@@ -29,7 +29,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: atlas-issues
-          image: harbor.ringbell.cc/atlas/issues@sha256:b8b15c9df77fe5decacada76a7fa1ae323ef1675bb602b348cb3b603cd240d48
+          image: harbor.ringbell.cc/atlas/issues@sha256:cbad1b2f42fd587c81af52f7b2f7bac5b06508aba348b0b01e1af7dcaca1416a
           imagePullPolicy: IfNotPresent
           ports:
             - name: tcp-4312
@@ -73,6 +73,21 @@ spec:
                 secretKeyRef:
                   name: atlas-issues-scim
                   key: issues
+            - name: ATLAS_SAML_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: atlas-issues-saml
+                  key: key
+            - name: ATLAS_SAML_IDP
+              valueFrom:
+                secretKeyRef:
+                  name: atlas-issues-saml
+                  key: idp
+            - name: ATLAS_SAML_SP
+              valueFrom:
+                secretKeyRef:
+                  name: atlas-issues-saml
+                  key: sp
             - name: ATLAS_TLS_CERT
               value: /tls/tls.crt
             - name: ATLAS_TLS_KEY
