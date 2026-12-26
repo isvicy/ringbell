@@ -29,7 +29,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: atlas-web
-          image: harbor.ringbell.cc/atlas/web@sha256:546638576742f76b05d0a43f0f527ed8ec8732082292a79afc101c987f3c464b
+          image: harbor.ringbell.cc/atlas/web@sha256:eb89a03f79af26ddb9a1bd6795d024b3fa4a675478026bc95701c9f1d1bc21c8
           imagePullPolicy: IfNotPresent
           ports:
             - name: tcp-8443
@@ -91,10 +91,11 @@ spec:
             - -ec
             - |-
               (
-                    previous=$(sha256sum /edge/tls.crt /etc/atlas/lan.caddy)
+                    checksum() { sha256sum /edge/tls.crt /edge/tls.key /etc/atlas/lan.caddy; }
+                    previous=$(checksum) || previous=""
                     while sleep 60; do
-                      current=$(sha256sum /edge/tls.crt /etc/atlas/lan.caddy)
-                      if [ "$current" != "$previous" ]; then kill -USR1 1; previous="$current"; fi
+                      current=$(checksum) || continue
+                      if [ "$current" != "$previous" ] && kill -USR1 1; then previous="$current"; fi
                     done
                   ) &
                   exec caddy run --config /etc/caddy/Caddyfile
