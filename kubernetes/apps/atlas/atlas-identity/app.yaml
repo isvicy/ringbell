@@ -2,4 +2,4 @@ name: atlas-identity
 namespace: atlas
 wave: 5
 type: kustomize
-adopted: false
+adopted: true

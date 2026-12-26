@@ -29,7 +29,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: atlas-assistant
-          image: harbor.ringbell.cc/atlas/assistant@sha256:23d38483bf0cf4fb0c8e303d97bc02acf0d641687e87bf3987bf69a39149fec2
+          image: harbor.ringbell.cc/atlas/assistant@sha256:f7d1ae9ea4f7bfb19d6af40cd10a921e0a7152b6b848a594b65982714c60f41c
           imagePullPolicy: IfNotPresent
           ports:
             - name: tcp-4311
@@ -45,6 +45,11 @@ spec:
               value: assistant
             - name: ATLAS_DATA
               value: /data/acceptance
+            - name: ATLAS_EMPLOYEE_AS_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: atlas-assistant
+                  key: ATLAS_EMPLOYEE_AS_SECRET
             - name: ATLAS_AS_CLIENT_SECRET
               valueFrom:
                 secretKeyRef:

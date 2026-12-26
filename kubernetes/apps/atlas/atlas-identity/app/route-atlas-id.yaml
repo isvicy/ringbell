@@ -37,6 +37,9 @@ spec:
             value: /members
         - path:
             type: Exact
+            value: /.well-known/oauth-authorization-server
+        - path:
+            type: Exact
             value: /login
         - path:
             type: Exact
