@@ -39,10 +39,6 @@ spec:
               value: /tmp
             - name: ATLAS_WEB_HOST
               value: atlas.ringbell.cc
-            - name: ATLAS_TRANSPORT
-              value: encrypted
-            - name: ATLAS_UPSTREAM
-              value: https://atlas-assistant:4311
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
@@ -59,9 +55,6 @@ spec:
           volumeMounts:
             - name: temp
               mountPath: /tmp
-            - name: tls
-              mountPath: /tls
-              readOnly: true
           startupProbe:
             tcpSocket:
               port: 8080
@@ -81,10 +74,6 @@ spec:
             timeoutSeconds: 2
             failureThreshold: 5
       volumes:
-        - name: tls
-          secret:
-            secretName: atlas-web-tls
-            defaultMode: 288
         - name: temp
           emptyDir:
             sizeLimit: 128Mi
