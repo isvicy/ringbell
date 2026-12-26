@@ -1,4 +1,5 @@
 resources:
+  - atlas-web-tls.yaml
   - deployment.yaml
   - service.yaml
   - route-atlas.yaml

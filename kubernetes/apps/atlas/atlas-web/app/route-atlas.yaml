@@ -10,7 +10,15 @@ spec:
       namespace: networking
       sectionName: https
   rules:
-    - backendRefs:
+    - filters:
+        - type: RequestHeaderModifier
+          requestHeaderModifier:
+            remove:
+              - X-Lab
+              - X-Atlas-Run
+              - X-Atlas-Fault
+              - X-Atlas-Page
+      backendRefs:
         - name: atlas-web
           port: 8080
       timeouts:

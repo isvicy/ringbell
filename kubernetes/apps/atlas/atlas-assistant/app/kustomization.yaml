@@ -1,4 +1,5 @@
 resources:
+  - atlas-assistant-tls.yaml
   - pvc.yaml
   - credentials.yaml
   - deployment.yaml

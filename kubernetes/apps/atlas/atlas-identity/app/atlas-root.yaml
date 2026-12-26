@@ -1,0 +1,19 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: atlas-root
+spec:
+  secretName: atlas-root
+  commonName: Atlas internal CA
+  isCA: true
+  subject:
+    organizations:
+      - Atlas Playground
+  duration: 87600h
+  renewBefore: 8760h
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+  issuerRef:
+    kind: Issuer
+    name: atlas-bootstrap

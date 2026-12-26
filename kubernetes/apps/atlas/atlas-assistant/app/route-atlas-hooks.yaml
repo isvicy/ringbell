@@ -15,6 +15,14 @@ spec:
             type: PathPrefix
             value: /hooks/events/
           method: POST
+      filters:
+        - type: RequestHeaderModifier
+          requestHeaderModifier:
+            remove:
+              - X-Lab
+              - X-Atlas-Run
+              - X-Atlas-Fault
+              - X-Atlas-Page
       backendRefs:
         - name: atlas-assistant
           port: 4314

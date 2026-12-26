@@ -1,0 +1,18 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: atlas-web-tls
+spec:
+  secretName: atlas-web-tls
+  duration: 8760h
+  renewBefore: 2160h
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always
+  dnsNames:
+    - atlas-web
+    - atlas-web.atlas.svc.cluster.local
+  issuerRef:
+    kind: Issuer
+    name: atlas-backend

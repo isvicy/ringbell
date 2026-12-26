@@ -1,5 +1,9 @@
 resources:
   - pull-secret.yaml
+  - atlas-bootstrap.yaml
+  - atlas-root.yaml
+  - atlas-backend.yaml
+  - atlas-identity-tls.yaml
   - pvc.yaml
   - credentials.yaml
   - deployment.yaml

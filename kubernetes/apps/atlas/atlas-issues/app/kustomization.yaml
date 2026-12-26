@@ -1,4 +1,5 @@
 resources:
+  - atlas-issues-tls.yaml
   - pvc.yaml
   - credentials.yaml
   - deployment.yaml
