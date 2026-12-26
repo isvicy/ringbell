@@ -8,6 +8,12 @@ spec:
       app: atlas-web
   ingress:
     - fromEntities:
+        - all
+      toPorts:
+        - ports:
+            - port: "8443"
+              protocol: TCP
+    - fromEntities:
         - ingress
       toPorts:
         - ports:

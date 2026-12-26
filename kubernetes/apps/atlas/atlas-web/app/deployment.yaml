@@ -29,16 +29,20 @@ spec:
           type: RuntimeDefault
       containers:
         - name: atlas-web
-          image: harbor.ringbell.cc/atlas/web@sha256:160d70474d905134c60c47b4e7f59003f3b72f8efa47dc9830aa33640ac23074
+          image: harbor.ringbell.cc/atlas/web@sha256:8b7f8940be5effd6e59b514a12b6811d132e592bdeec9855f738c86d262a87cb
           imagePullPolicy: IfNotPresent
           ports:
-            - name: tcp-8080
-              containerPort: 8080
+            - name: tcp-8443
+              containerPort: 8443
           env:
             - name: XDG_DATA_HOME
               value: /tmp
             - name: ATLAS_WEB_HOST
               value: atlas.ringbell.cc
+            - name: ATLAS_TRANSPORT
+              value: encrypted
+            - name: ATLAS_UPSTREAM
+              value: https://atlas-assistant:4311
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
@@ -55,25 +59,57 @@ spec:
           volumeMounts:
             - name: temp
               mountPath: /tmp
+            - name: tls
+              mountPath: /tls
+              readOnly: true
+            - name: edge
+              mountPath: /edge
+              readOnly: true
+            - name: config
+              mountPath: /etc/atlas
+              readOnly: true
           startupProbe:
             tcpSocket:
-              port: 8080
+              port: 8443
             periodSeconds: 5
             timeoutSeconds: 2
             failureThreshold: 24
           readinessProbe:
             tcpSocket:
-              port: 8080
+              port: 8443
             periodSeconds: 5
             timeoutSeconds: 2
             failureThreshold: 3
           livenessProbe:
             tcpSocket:
-              port: 8080
+              port: 8443
             periodSeconds: 20
             timeoutSeconds: 2
             failureThreshold: 5
+          command:
+            - sh
+            - -ec
+            - |-
+              (
+                    previous=$(sha256sum /edge/tls.crt /etc/atlas/lan.caddy)
+                    while sleep 60; do
+                      current=$(sha256sum /edge/tls.crt /etc/atlas/lan.caddy)
+                      if [ "$current" != "$previous" ]; then kill -USR1 1; previous="$current"; fi
+                    done
+                  ) &
+                  exec caddy run --config /etc/caddy/Caddyfile
       volumes:
+        - name: edge
+          secret:
+            secretName: atlas-edge
+            defaultMode: 288
+        - name: config
+          configMap:
+            name: atlas-edge
+        - name: tls
+          secret:
+            secretName: atlas-web-tls
+            defaultMode: 288
         - name: temp
           emptyDir:
             sizeLimit: 128Mi

@@ -1,9 +1,9 @@
 resources:
   - atlas-web-tls.yaml
-  - backend-tls.yaml
   - ingress-policy.yaml
-  - deployment.yaml
-  - service.yaml
-  - route-atlas.yaml
   - edge-certificate.yaml
+  - edge-config.yaml
   - edge-lb.yaml
+  - deployment.yaml
+  - route-atlas.yaml
+  - service.yaml
