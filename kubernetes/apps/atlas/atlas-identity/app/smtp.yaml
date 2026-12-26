@@ -1,0 +1,33 @@
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: atlas-smtp
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: onepassword
+  target:
+    name: atlas-smtp
+    creationPolicy: Owner
+  data:
+    - secretKey: host
+      remoteRef:
+        key: atlas-smtp
+        property: host
+    - secretKey: port
+      remoteRef:
+        key: atlas-smtp
+        property: port
+    - secretKey: from
+      remoteRef:
+        key: atlas-smtp
+        property: from
+    - secretKey: user
+      remoteRef:
+        key: atlas-smtp
+        property: user
+    - secretKey: password
+      remoteRef:
+        key: atlas-smtp
+        property: password

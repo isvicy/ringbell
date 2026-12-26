@@ -8,5 +8,6 @@ resources:
   - ingress-policy.yaml
   - pvc.yaml
   - credentials.yaml
+  - smtp.yaml
   - deployment.yaml
   - service.yaml
