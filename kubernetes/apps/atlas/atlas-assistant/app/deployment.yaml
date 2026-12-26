@@ -29,7 +29,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: atlas-assistant
-          image: harbor.ringbell.cc/atlas/assistant@sha256:f7d1ae9ea4f7bfb19d6af40cd10a921e0a7152b6b848a594b65982714c60f41c
+          image: harbor.ringbell.cc/atlas/assistant@sha256:76899e0900d58ede3f18a4c0bf99ff827e4c23f463bf5d9e7cbc36b7cfeddf63
           imagePullPolicy: IfNotPresent
           ports:
             - name: tcp-4311
