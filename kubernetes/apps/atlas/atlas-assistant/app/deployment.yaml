@@ -29,7 +29,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: atlas-assistant
-          image: harbor.ringbell.cc/atlas/assistant@sha256:e278ae2da891b7c441241134ed98e5bec3daa96bb649b30b5f44470d5b22af84
+          image: harbor.ringbell.cc/atlas/assistant@sha256:b3a804aff6bec814896af414c065c583a12fe10d5f69efc30b1733bc0fefd246
           imagePullPolicy: IfNotPresent
           ports:
             - name: tcp-4311
@@ -38,6 +38,8 @@ spec:
               containerPort: 4314
             - name: tcp-4316
               containerPort: 4316
+            - name: tcp-4318
+              containerPort: 4318
           env:
             - name: ATLAS_DOMAIN
               value: ringbell.cc
@@ -80,6 +82,11 @@ spec:
                 secretKeyRef:
                   name: atlas-assistant
                   key: ATLAS_INTERNAL
+            - name: ATLAS_SCIM_ASSISTANT
+              valueFrom:
+                secretKeyRef:
+                  name: atlas-assistant-scim
+                  key: assistant
             - name: ATLAS_TLS_CERT
               value: /tls/tls.crt
             - name: ATLAS_TLS_KEY

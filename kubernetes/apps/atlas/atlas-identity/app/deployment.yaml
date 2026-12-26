@@ -29,7 +29,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: atlas-identity
-          image: harbor.ringbell.cc/atlas/identity@sha256:a1248913c975d8547ceb558e0ae237610351a1e88ec1fb222f97ce48a1161ae6
+          image: harbor.ringbell.cc/atlas/identity@sha256:706431f16af39d12d3d3eecfb3856ff522c04b8eb07cb37ddcbcd498c277e58c
           imagePullPolicy: IfNotPresent
           ports:
             - name: tcp-4315
@@ -68,6 +68,16 @@ spec:
                 secretKeyRef:
                   name: atlas-identity
                   key: ATLAS_INTERNAL
+            - name: ATLAS_SCIM_ISSUES
+              valueFrom:
+                secretKeyRef:
+                  name: atlas-identity-scim
+                  key: issues
+            - name: ATLAS_SCIM_ASSISTANT
+              valueFrom:
+                secretKeyRef:
+                  name: atlas-identity-scim
+                  key: assistant
             - name: ATLAS_SMTP_HOST
               valueFrom:
                 secretKeyRef:

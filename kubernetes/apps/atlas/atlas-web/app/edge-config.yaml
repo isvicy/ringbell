@@ -17,7 +17,7 @@ data:
       @workbench host atlas.ringbell.cc
       @employee {
         host atlas-id.ringbell.cc
-        path / /organization /identify /account /account/verify /account/change /account/recover /account/action /account/confirm /identity.css /join /join.js /copy.js /enroll /invite /members /login /logout /.well-known/openid-configuration /.well-known/oauth-authorization-server /jwks /authorize /token /userinfo
+        path / /groups /provision /provision.js /organization /identify /account /account/verify /account/change /account/recover /account/action /account/confirm /identity.css /join /join.js /copy.js /enroll /invite /members /login /logout /.well-known/openid-configuration /.well-known/oauth-authorization-server /jwks /authorize /token /userinfo
       }
       @lab {
         host atlas-lab.ringbell.cc
