@@ -1,0 +1,8 @@
+resources:
+  - pull-secret.yaml
+  - pvc.yaml
+  - credentials.yaml
+  - deployment.yaml
+  - service.yaml
+  - route-atlas-id.yaml
+  - route-atlas-lab.yaml

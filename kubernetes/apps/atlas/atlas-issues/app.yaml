@@ -1,0 +1,5 @@
+name: atlas-issues
+namespace: atlas
+wave: 6
+type: kustomize
+adopted: false

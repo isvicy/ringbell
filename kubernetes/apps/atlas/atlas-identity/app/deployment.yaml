@@ -1,0 +1,113 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: atlas-identity
+  labels:
+    app: atlas-identity
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: atlas-identity
+  template:
+    metadata:
+      labels:
+        app: atlas-identity
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: atlas-pull
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: atlas-identity
+          image: harbor.ringbell.cc/atlas/identity@sha256:0f4f8b06b3944bf331eeee3f4695a1eb29dbd08db3f1b12d6bd3fac82c41ca53
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: tcp-4315
+              containerPort: 4315
+            - name: tcp-4313
+              containerPort: 4313
+          env:
+            - name: ATLAS_DOMAIN
+              value: ringbell.cc
+            - name: ATLAS_ROLE
+              value: identity
+            - name: ATLAS_DATA
+              value: /data/acceptance
+            - name: ASSISTANT_SSO_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: atlas-identity
+                  key: ASSISTANT_SSO_SECRET
+            - name: ISSUES_WEB_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: atlas-identity
+                  key: ISSUES_WEB_SECRET
+            - name: ATLAS_IDP_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: atlas-identity
+                  key: ATLAS_IDP_CLIENT_SECRET
+            - name: ATLAS_TRACE_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: atlas-identity
+                  key: ATLAS_TRACE_SECRET
+            - name: ATLAS_INTERNAL
+              valueFrom:
+                secretKeyRef:
+                  name: atlas-identity
+                  key: ATLAS_INTERNAL
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          resources:
+            requests:
+              cpu: 80m
+              memory: 160Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi
+          volumeMounts:
+            - name: temp
+              mountPath: /tmp
+            - name: data
+              mountPath: /data
+          startupProbe:
+            tcpSocket:
+              port: 4315
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 24
+          readinessProbe:
+            tcpSocket:
+              port: 4315
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3
+          livenessProbe:
+            tcpSocket:
+              port: 4315
+            periodSeconds: 20
+            timeoutSeconds: 2
+            failureThreshold: 5
+      volumes:
+        - name: temp
+          emptyDir:
+            sizeLimit: 128Mi
+        - name: data
+          persistentVolumeClaim:
+            claimName: atlas-identity-data

@@ -1,0 +1,106 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: atlas-issues
+  labels:
+    app: atlas-issues
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: atlas-issues
+  template:
+    metadata:
+      labels:
+        app: atlas-issues
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: atlas-pull
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: atlas-issues
+          image: harbor.ringbell.cc/atlas/issues@sha256:51fbe14ed985a0eadcbe9cd88bd44ed56c8a08ed68451e4d289eb3037341cf29
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: tcp-4312
+              containerPort: 4312
+          env:
+            - name: ATLAS_DOMAIN
+              value: ringbell.cc
+            - name: ATLAS_ROLE
+              value: issues
+            - name: ATLAS_DATA
+              value: /data/acceptance
+            - name: ATLAS_AS_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: atlas-issues
+                  key: ATLAS_AS_CLIENT_SECRET
+            - name: ISSUES_WEB_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: atlas-issues
+                  key: ISSUES_WEB_SECRET
+            - name: ATLAS_TRACE_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: atlas-issues
+                  key: ATLAS_TRACE_SECRET
+            - name: ATLAS_INTERNAL
+              valueFrom:
+                secretKeyRef:
+                  name: atlas-issues
+                  key: ATLAS_INTERNAL
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          resources:
+            requests:
+              cpu: 80m
+              memory: 160Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi
+          volumeMounts:
+            - name: temp
+              mountPath: /tmp
+            - name: data
+              mountPath: /data
+          startupProbe:
+            tcpSocket:
+              port: 4312
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 24
+          readinessProbe:
+            tcpSocket:
+              port: 4312
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3
+          livenessProbe:
+            tcpSocket:
+              port: 4312
+            periodSeconds: 20
+            timeoutSeconds: 2
+            failureThreshold: 5
+      volumes:
+        - name: temp
+          emptyDir:
+            sizeLimit: 128Mi
+        - name: data
+          persistentVolumeClaim:
+            claimName: atlas-issues-data

@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: atlas-assistant
+spec:
+  selector:
+    app: atlas-assistant
+  ports:
+    - name: tcp-4311
+      port: 4311
+      targetPort: 4311
+    - name: tcp-4314
+      port: 4314
+      targetPort: 4314
+    - name: tcp-4316
+      port: 4316
+      targetPort: 4316

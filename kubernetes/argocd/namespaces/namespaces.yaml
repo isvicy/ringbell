@@ -57,3 +57,10 @@ apiVersion: v1
 kind: Namespace
 metadata:
   name: vcs
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: atlas
+  labels:
+    pod-security.kubernetes.io/enforce: restricted

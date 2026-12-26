@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: atlas-identity
+spec:
+  selector:
+    app: atlas-identity
+  ports:
+    - name: tcp-4315
+      port: 4315
+      targetPort: 4315
+    - name: tcp-4313
+      port: 4313
+      targetPort: 4313

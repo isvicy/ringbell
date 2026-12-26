@@ -1,0 +1,79 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: atlas-web
+  labels:
+    app: atlas-web
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      app: atlas-web
+  template:
+    metadata:
+      labels:
+        app: atlas-web
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: atlas-pull
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: atlas-web
+          image: harbor.ringbell.cc/atlas/web@sha256:c2f81934758dc296e682f7344c89cbe13ec56902844fc1a3fd774bc7305b2e76
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: tcp-8080
+              containerPort: 8080
+          env:
+            - name: XDG_DATA_HOME
+              value: /tmp
+            - name: ATLAS_WEB_HOST
+              value: atlas.ringbell.cc
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              cpu: "1"
+              memory: 128Mi
+          volumeMounts:
+            - name: temp
+              mountPath: /tmp
+          startupProbe:
+            tcpSocket:
+              port: 8080
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 24
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3
+          livenessProbe:
+            tcpSocket:
+              port: 8080
+            periodSeconds: 20
+            timeoutSeconds: 2
+            failureThreshold: 5
+      volumes:
+        - name: temp
+          emptyDir:
+            sizeLimit: 128Mi

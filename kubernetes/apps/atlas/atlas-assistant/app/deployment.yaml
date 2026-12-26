@@ -1,0 +1,120 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: atlas-assistant
+  labels:
+    app: atlas-assistant
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: atlas-assistant
+  template:
+    metadata:
+      labels:
+        app: atlas-assistant
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: atlas-pull
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: atlas-assistant
+          image: harbor.ringbell.cc/atlas/assistant@sha256:23d38483bf0cf4fb0c8e303d97bc02acf0d641687e87bf3987bf69a39149fec2
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: tcp-4311
+              containerPort: 4311
+            - name: tcp-4314
+              containerPort: 4314
+            - name: tcp-4316
+              containerPort: 4316
+          env:
+            - name: ATLAS_DOMAIN
+              value: ringbell.cc
+            - name: ATLAS_ROLE
+              value: assistant
+            - name: ATLAS_DATA
+              value: /data/acceptance
+            - name: ATLAS_AS_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: atlas-assistant
+                  key: ATLAS_AS_CLIENT_SECRET
+            - name: ATLAS_IDP_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: atlas-assistant
+                  key: ATLAS_IDP_CLIENT_SECRET
+            - name: ASSISTANT_SSO_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: atlas-assistant
+                  key: ASSISTANT_SSO_SECRET
+            - name: ATLAS_TRACE_IDENTITY
+              valueFrom:
+                secretKeyRef:
+                  name: atlas-assistant
+                  key: ATLAS_TRACE_IDENTITY
+            - name: ATLAS_TRACE_ISSUES
+              valueFrom:
+                secretKeyRef:
+                  name: atlas-assistant
+                  key: ATLAS_TRACE_ISSUES
+            - name: ATLAS_INTERNAL
+              valueFrom:
+                secretKeyRef:
+                  name: atlas-assistant
+                  key: ATLAS_INTERNAL
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          resources:
+            requests:
+              cpu: 80m
+              memory: 160Mi
+            limits:
+              cpu: "2"
+              memory: 1536Mi
+          volumeMounts:
+            - name: temp
+              mountPath: /tmp
+            - name: data
+              mountPath: /data
+          startupProbe:
+            tcpSocket:
+              port: 4311
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 24
+          readinessProbe:
+            tcpSocket:
+              port: 4311
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3
+          livenessProbe:
+            tcpSocket:
+              port: 4311
+            periodSeconds: 20
+            timeoutSeconds: 2
+            failureThreshold: 5
+      volumes:
+        - name: temp
+          emptyDir:
+            sizeLimit: 128Mi
+        - name: data
+          persistentVolumeClaim:
+            claimName: atlas-assistant-data

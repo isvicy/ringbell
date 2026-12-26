@@ -1,0 +1,43 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: atlas-lab
+spec:
+  hostnames:
+    - atlas-lab.ringbell.cc
+  parentRefs:
+    - name: internal
+      namespace: networking
+      sectionName: https
+  rules:
+    - matches:
+        - path:
+            type: Exact
+            value: /.well-known/openid-configuration
+        - path:
+            type: Exact
+            value: /.well-known/oauth-authorization-server
+        - path:
+            type: Exact
+            value: /jwks
+        - path:
+            type: Exact
+            value: /authorize
+        - path:
+            type: Exact
+            value: /token
+        - path:
+            type: Exact
+            value: /userinfo
+        - path:
+            type: Exact
+            value: /directory
+        - path:
+            type: Exact
+            value: /workload/jwks
+      backendRefs:
+        - name: atlas-identity
+          port: 4313
+      timeouts:
+        request: 0s
+        backendRequest: 0s
