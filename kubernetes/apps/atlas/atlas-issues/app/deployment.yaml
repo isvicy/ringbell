@@ -29,7 +29,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: atlas-issues
-          image: harbor.ringbell.cc/atlas/issues@sha256:58ba22191df36b8815191928d30dfe660e89da5643a8a7f2d87a249c0355d09b
+          image: harbor.ringbell.cc/atlas/issues@sha256:9f5f40e400ebcb334cb601c1c41a273ca3a88e591dc49d1a8ad83cffe69b5752
           imagePullPolicy: IfNotPresent
           ports:
             - name: tcp-4312
