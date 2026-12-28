@@ -29,7 +29,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: atlas-issues
-          image: harbor.ringbell.cc/atlas/issues@sha256:9f5f40e400ebcb334cb601c1c41a273ca3a88e591dc49d1a8ad83cffe69b5752
+          image: harbor.ringbell.cc/atlas/issues@sha256:5610ef06a2603ef892f3430a55f53e2a10f6d7042bd48eff88c5d89d220ed4b6
           imagePullPolicy: IfNotPresent
           ports:
             - name: tcp-4312
@@ -41,6 +41,8 @@ spec:
               value: ringbell.cc
             - name: ATLAS_ROLE
               value: issues
+            - name: ATLAS_OTLP_ENDPOINT
+              value: http://alloy.observability.svc.cluster.local:4318/v1/traces
             - name: ATLAS_DATA
               value: /data/live
             - name: ATLAS_EMPLOYEE_AS_SECRET

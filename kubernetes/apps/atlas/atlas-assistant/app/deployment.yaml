@@ -29,7 +29,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: atlas-assistant
-          image: harbor.ringbell.cc/atlas/assistant@sha256:327c1a0e81f9d2b8479d1792ef28a642722f48736c4852cd080674f4361b825c
+          image: harbor.ringbell.cc/atlas/assistant@sha256:57d07eb33c041a23fee9abf847757ed7271ff4b515ba985abd1229ee940d8678
           imagePullPolicy: IfNotPresent
           ports:
             - name: tcp-4311
@@ -45,6 +45,8 @@ spec:
               value: ringbell.cc
             - name: ATLAS_ROLE
               value: assistant
+            - name: ATLAS_OTLP_ENDPOINT
+              value: http://alloy.observability.svc.cluster.local:4318/v1/traces
             - name: ATLAS_DATA
               value: /data/live
             - name: ATLAS_EMPLOYEE_AS_SECRET
