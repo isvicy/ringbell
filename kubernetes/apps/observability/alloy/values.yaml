@@ -1,6 +1,12 @@
 controller:
   type: daemonset
 alloy:
+  # ClusterIP only. Expose the existing OTLP HTTP receiver to Atlas.
+  extraPorts:
+    - name: otlp-http
+      port: 4318
+      targetPort: 4318
+      protocol: TCP
   mounts:
     varlog: true
   configMap:
