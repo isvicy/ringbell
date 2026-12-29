@@ -13,7 +13,7 @@ spec:
   dnsNames:
     - atlas-identity
     - atlas-identity.atlas.svc.cluster.local
-    - atlas-lab.ringbell.cc
+    - atlas-id.ringbell.cc
   issuerRef:
     kind: Issuer
     name: atlas-backend

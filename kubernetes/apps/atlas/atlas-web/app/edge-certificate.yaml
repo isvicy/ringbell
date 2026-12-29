@@ -12,7 +12,6 @@ spec:
     - atlas.ringbell.cc
     - atlas-issues.ringbell.cc
     - atlas-id.ringbell.cc
-    - atlas-lab.ringbell.cc
     - atlas-hooks.ringbell.cc
   issuerRef:
     kind: ClusterIssuer

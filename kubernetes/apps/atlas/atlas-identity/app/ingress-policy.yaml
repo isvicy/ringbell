@@ -19,7 +19,13 @@ spec:
             k8s:io.kubernetes.pod.namespace: atlas
       toPorts:
         - ports:
-            - port: "4313"
-              protocol: TCP
             - port: "4315"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            app: atlas-assistant
+            k8s:io.kubernetes.pod.namespace: atlas
+      toPorts:
+        - ports:
+            - port: "4313"
               protocol: TCP

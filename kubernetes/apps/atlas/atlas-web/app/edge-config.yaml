@@ -17,11 +17,7 @@ data:
       @workbench host atlas.ringbell.cc
       @employee {
         host atlas-id.ringbell.cc
-        path / /saml/metadata /saml/sso /saml/post.js /groups /provision /provision.js /organization /identify /account /account/verify /account/change /account/recover /account/action /account/confirm /identity.css /join /join.js /copy.js /enroll /invite /members /login /logout /.well-known/openid-configuration /.well-known/oauth-authorization-server /jwks /authorize /token /userinfo
-      }
-      @lab {
-        host atlas-lab.ringbell.cc
-        path /.well-known/openid-configuration /.well-known/oauth-authorization-server /jwks /authorize /token /userinfo /directory /workload/jwks /health
+        path / /saml/metadata /saml/sso /saml/post.js /groups /provision /provision.js /organization /identify /account /account/verify /account/change /account/recover /account/action /account/confirm /identity.css /join /join.js /copy.js /enroll /invite /members /login /logout /.well-known/openid-configuration /.well-known/oauth-authorization-server /jwks /authorize /token /userinfo /directory /workload/jwks
       }
       @issues {
         host atlas-issues.ringbell.cc
@@ -44,9 +40,6 @@ data:
         }
         handle @employee {
           import public_backend https://atlas-identity:4315
-        }
-        handle @lab {
-          import public_backend https://atlas-identity:4313
         }
         handle @issues {
           import public_backend https://atlas-issues:4312

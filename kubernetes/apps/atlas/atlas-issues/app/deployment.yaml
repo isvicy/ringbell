@@ -29,7 +29,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: atlas-issues
-          image: harbor.ringbell.cc/atlas/issues@sha256:9c86f7040a7fd1332341bb3d3dcb966f486033c5d1ea77704443dc811662d09d
+          image: harbor.ringbell.cc/atlas/issues@sha256:967761eaa83550a0c9cac3522f6e2ee1af5b773300014b7d3f13cfaf5a446c7e
           imagePullPolicy: IfNotPresent
           ports:
             - name: tcp-4312
@@ -50,11 +50,6 @@ spec:
                 secretKeyRef:
                   name: atlas-issues
                   key: ATLAS_EMPLOYEE_AS_SECRET
-            - name: ATLAS_AS_CLIENT_SECRET
-              valueFrom:
-                secretKeyRef:
-                  name: atlas-issues
-                  key: ATLAS_AS_CLIENT_SECRET
             - name: ISSUES_WEB_SECRET
               valueFrom:
                 secretKeyRef:

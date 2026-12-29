@@ -29,13 +29,11 @@ spec:
           type: RuntimeDefault
       containers:
         - name: atlas-identity
-          image: harbor.ringbell.cc/atlas/identity@sha256:af98ccb219b330069f5e9ab0b7aa6160c10676f59460f1e897b598fb8d23eac8
+          image: harbor.ringbell.cc/atlas/identity@sha256:3cf9be00033fec10d41d50d7e1ef80c9161bdd7e0640303f3bc6e0db790b7339
           imagePullPolicy: IfNotPresent
           ports:
             - name: tcp-4315
               containerPort: 4315
-            - name: tcp-4313
-              containerPort: 4313
           env:
             - name: ATLAS_DOMAIN
               value: ringbell.cc
@@ -55,11 +53,6 @@ spec:
                 secretKeyRef:
                   name: atlas-identity
                   key: ISSUES_WEB_SECRET
-            - name: ATLAS_IDP_CLIENT_SECRET
-              valueFrom:
-                secretKeyRef:
-                  name: atlas-identity
-                  key: ATLAS_IDP_CLIENT_SECRET
             - name: ATLAS_TRACE_SECRET
               valueFrom:
                 secretKeyRef:
@@ -125,6 +118,8 @@ spec:
                   name: atlas-smtp
                   key: password
                   optional: true
+            - name: ATLAS_WORKLOAD_TLS
+              value: /tls
             - name: ATLAS_TLS_CERT
               value: /tls/tls.crt
             - name: ATLAS_TLS_KEY

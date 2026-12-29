@@ -1,4 +1,5 @@
 resources:
+  - atlas-triage-client.yaml
   - atlas-assistant-tls.yaml
   - ingress-policy.yaml
   - pvc.yaml

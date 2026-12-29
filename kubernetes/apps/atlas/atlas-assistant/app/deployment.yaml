@@ -29,7 +29,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: atlas-assistant
-          image: harbor.ringbell.cc/atlas/assistant@sha256:526196bed331b5a28f5047a94b4054799a5536631ab0924cc70561583999364f
+          image: harbor.ringbell.cc/atlas/assistant@sha256:c05f3420a79ada8185a57b0e28c32bacdb0f50d46becd5fca310fba571a8be73
           imagePullPolicy: IfNotPresent
           ports:
             - name: tcp-4311
@@ -54,16 +54,6 @@ spec:
                 secretKeyRef:
                   name: atlas-assistant
                   key: ATLAS_EMPLOYEE_AS_SECRET
-            - name: ATLAS_AS_CLIENT_SECRET
-              valueFrom:
-                secretKeyRef:
-                  name: atlas-assistant
-                  key: ATLAS_AS_CLIENT_SECRET
-            - name: ATLAS_IDP_CLIENT_SECRET
-              valueFrom:
-                secretKeyRef:
-                  name: atlas-assistant
-                  key: ATLAS_IDP_CLIENT_SECRET
             - name: ASSISTANT_SSO_SECRET
               valueFrom:
                 secretKeyRef:
@@ -89,6 +79,8 @@ spec:
                 secretKeyRef:
                   name: atlas-assistant-scim
                   key: assistant
+            - name: ATLAS_WORKLOAD_TLS
+              value: /workload
             - name: ATLAS_TLS_CERT
               value: /tls/tls.crt
             - name: ATLAS_TLS_KEY
@@ -113,6 +105,9 @@ spec:
               mountPath: /tmp
             - name: data
               mountPath: /data
+            - name: workload
+              mountPath: /workload
+              readOnly: true
             - name: tls
               mountPath: /tls
               readOnly: true
@@ -135,6 +130,10 @@ spec:
             timeoutSeconds: 2
             failureThreshold: 5
       volumes:
+        - name: workload
+          secret:
+            secretName: atlas-triage-client
+            defaultMode: 288
         - name: tls
           secret:
             secretName: atlas-assistant-tls

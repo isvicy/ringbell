@@ -29,7 +29,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: atlas-web
-          image: harbor.ringbell.cc/atlas/web@sha256:4afd86c9d9858c95666340272b024784a609443d730022c355763fb08d12720a
+          image: harbor.ringbell.cc/atlas/web@sha256:a89dbbcc15f533549072e8200f941c7793305b2454c5dfc2c8c93cf4ad49b944
           imagePullPolicy: IfNotPresent
           ports:
             - name: tcp-8443
