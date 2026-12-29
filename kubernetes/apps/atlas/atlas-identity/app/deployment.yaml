@@ -29,11 +29,13 @@ spec:
           type: RuntimeDefault
       containers:
         - name: atlas-identity
-          image: harbor.ringbell.cc/atlas/identity@sha256:3cf9be00033fec10d41d50d7e1ef80c9161bdd7e0640303f3bc6e0db790b7339
+          image: harbor.ringbell.cc/atlas/identity@sha256:07da4d7ab20aff50407d9a663cbb5576c65e259e8c39e7371420d8fb82cee0df
           imagePullPolicy: IfNotPresent
           ports:
             - name: tcp-4315
               containerPort: 4315
+            - name: tcp-4313
+              containerPort: 4313
           env:
             - name: ATLAS_DOMAIN
               value: ringbell.cc
@@ -148,20 +150,35 @@ spec:
               mountPath: /tls
               readOnly: true
           startupProbe:
-            tcpSocket:
+            httpGet:
+              scheme: HTTPS
+              path: /health
               port: 4315
+              httpHeaders:
+                - name: Host
+                  value: atlas-identity:4315
             periodSeconds: 5
             timeoutSeconds: 2
             failureThreshold: 24
           readinessProbe:
-            tcpSocket:
+            httpGet:
+              scheme: HTTPS
+              path: /health
               port: 4315
+              httpHeaders:
+                - name: Host
+                  value: atlas-identity:4315
             periodSeconds: 5
             timeoutSeconds: 2
             failureThreshold: 3
           livenessProbe:
-            tcpSocket:
+            httpGet:
+              scheme: HTTPS
+              path: /health
               port: 4315
+              httpHeaders:
+                - name: Host
+                  value: atlas-identity:4315
             periodSeconds: 20
             timeoutSeconds: 2
             failureThreshold: 5
