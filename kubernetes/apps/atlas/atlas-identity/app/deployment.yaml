@@ -29,7 +29,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: atlas-identity
-          image: harbor.ringbell.cc/atlas/identity@sha256:97adb2f13881331a53afea5a4a268cfb09d2a2c4acd9f67fad54e772bc9fa17b
+          image: harbor.ringbell.cc/atlas/identity@sha256:392977987ebd82d842216eb0b265756e3e704ec5c172f6d1c50468869d130032
           imagePullPolicy: IfNotPresent
           ports:
             - name: tcp-4315
