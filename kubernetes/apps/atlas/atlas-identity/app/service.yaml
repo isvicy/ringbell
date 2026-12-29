@@ -12,3 +12,6 @@ spec:
     - name: tcp-4313
       port: 4313
       targetPort: 4313
+    - name: workload-https
+      port: 443
+      targetPort: 4313
